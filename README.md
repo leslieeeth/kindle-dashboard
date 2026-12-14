@@ -57,6 +57,4 @@ python dashboard.py serve --bind 192.0.2.10
 
 服务默认只监听本机，指定局域网地址后同网段客户端可读取图片。服务只提供 `/dashboard.png`。本机缓存和图片存放在 `data/`。
 
-## 致谢
-
-早期 Kindle 端的定时取图基于 peterson 的 Online Screensaver 和 alextrical 的 Paperwhite 分支。感谢 KindleModding 和 MobileRead 社区维护的设备工具，以及为主机端提供图像与排版支持的 Pillow、Noto Serif SC 和思源宋体项目。各项目的作者、采用范围及许可证见[第三方声明](THIRD_PARTY_NOTICES.md)。
+[MIT License](LICENSE) · [第三方依赖](THIRD_PARTY_NOTICES.md)
