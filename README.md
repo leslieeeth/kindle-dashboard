@@ -22,7 +22,7 @@ python dashboard.py demo
 python -m unittest test_gpt_dashboard test_public_dashboard
 ```
 
-`fonts` 从上游下载并校验两款中文字体（共约 47 MiB）。系统已有 Georgia 和 Georgia Bold 时优先使用，其他系统用 Noto Serif SC 渲染西文。演示和测试使用合成数据，准备好依赖和字体后可离线运行。`data/demo/preview.png` 用于正向阅读，`data/demo/dashboard.png` 供倒置摆放的 Kindle 使用。
+首次运行 `fonts` 会下载并校验字体（约 47 MiB）。演示和测试使用合成数据，准备好依赖和字体后可离线运行。`data/demo/preview.png` 用于正向阅读，`data/demo/dashboard.png` 供倒置摆放的 Kindle 使用。
 
 ```sh
 python dashboard.py serve --image data/demo/dashboard.png
