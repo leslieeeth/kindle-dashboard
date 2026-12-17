@@ -20,7 +20,9 @@
 | 电脑 | Mac mini，运行 macOS。公开版在 Python 3.14.10 和 Pillow 12.3.0 下测试 |
 | 网络 | 电脑和 Kindle 在同一局域网，设备每轮等待约 60 秒再请求 `/dashboard.png` |
 
-仓库提供电脑端的图片生成器、HTTP 服务和 [Kindle 端 KUAL 扩展](device/)。扩展面向已有 KUAL 的 PW4，公开版已通过离线模拟测试，尚未在真机验证。5.18.1 是早期原型的固件记录。仓库不含固件和越狱工具。
+仓库提供电脑端的图片生成器、HTTP 服务和 [Kindle 端 KUAL 扩展](device/)。扩展面向已安装 KUAL 的 PW4，公开版已通过离线模拟测试，尚未在真机验证。
+
+如果 Kindle 还没越狱，请先查看[Kindle Modding 社区越狱指南（英文）](https://kindlemodding.org/jailbreaking/)，按机型和当前固件版本确认是否支持。表中的 5.18.1 仅为原型记录。仓库不含固件和越狱工具。
 
 手边只有电脑也能试跑。Kindle 浏览器可以检查图片能否打开，定时刷新需要扩展或其他取图客户端。
 

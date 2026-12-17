@@ -4,6 +4,8 @@
 
 **适用范围**　设备已经能运行 KUAL，并且有 `wget`、`eips`、`lipc-get-prop` 和 `lipc-set-prop`。本目录只提供扩展源码，不含越狱工具、固件或 KUAL 本体。公开版通过了模拟测试，尚未在真机上验证。
 
+如果设备还没越狱，请先查看[Kindle Modding 社区越狱指南（英文）](https://kindlemodding.org/jailbreaking/)，确认机型和固件是否支持。能打开 KUAL 后，再按下面的步骤安装看板。
+
 ## 第一次运行
 
 1. 在电脑上按[主说明](../README.md#接到-kindle)启动图片生成器和 HTTP 服务。先用同一 Wi-Fi 下的手机确认能看到时钟。只在可信局域网里使用，HTTP 图片没有加密或访问控制。
