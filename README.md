@@ -1,6 +1,6 @@
 # Kindle Dashboard
 
-把闲置的 Kindle 变成一块桌面看板。用 OpenAI 的编程助手 Codex 写代码时，抬眼就能看到几点了、账户额度用了多少、多久重置，以及今天这台电脑的用量。屏幕底部留给一句诗。
+把闲置的 Kindle 变成桌面上的 Codex 用量看板。写代码时，抬眼就能看到当前时间、账户额度使用率、重置倒计时和这台电脑今天的 Token 用量。屏幕底部留给一句诗。
 
 <img src="preview.png" width="360" alt="用示例数据生成的看板。上方是时间与日期，中间是两档额度和用量统计，底部是王维的诗句。">
 
@@ -10,10 +10,10 @@
 
 ## 准备设备
 
-- 电脑需要 [Python](https://www.python.org/downloads/) 3.14 或更高版本。运行时保持电脑唤醒，并让它和 Kindle 连接同一局域网。
-- 看板扩展为 **Kindle Paperwhite 4**（2018 年款，第 10 代）设计，需要 **KUAL**，即越狱后启动第三方程序的菜单。若设备还没越狱，请先查阅 [Kindle Modding 社区越狱指南（英文）](https://kindlemodding.org/jailbreaking/)，确认机型和固件是否支持。KUAL 和越狱工具需另行准备。
+看板已在 **Kindle Paperwhite 4**（2018 年款，第 10 代）上通过实机验证，供图电脑使用 macOS。
 
-电脑端在 macOS 上测试过。公开版扩展仅做过模拟测试，尚未在 Kindle 真机上验证。
+- **电脑端**需要 [Python](https://www.python.org/downloads/) 3.14 或更高版本。运行看板时，请保持电脑唤醒，并让它和 Kindle 连接同一局域网。
+- **Kindle** 需要越狱并安装 **KUAL**，用它来启动和停止看板。越狱前，请先查阅 [Kindle Modding 社区指南（英文）](https://kindlemodding.org/jailbreaking/)，确认机型和固件是否受支持。
 
 ## 安装和运行
 
@@ -124,7 +124,7 @@ Token 是模型处理内容的计量单位。看板会去除会话分支中重�
 | 时区和统计周期 | [codex_usage_stats.py](codex_usage_stats.py) 的 `TZ` 和 `aggregate()` |
 | 数据来源 | [dashboard.py](dashboard.py) 的 `refresh()` 组装实时数据。调版面时用 `demo()` 的固定数据对比前后效果 |
 
-在项目目录运行以下测试。设备端测试用模拟命令代替 Kindle，在 Windows 上会跳过。
+在项目目录运行以下测试。Windows 会自动跳过设备端测试。
 
 ```sh
 python -m unittest test_gpt_dashboard test_public_dashboard test_device
