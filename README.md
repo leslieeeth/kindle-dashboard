@@ -18,11 +18,11 @@
 | 系统 | Amazon Kindle 固件。早期装机记录为 5.18.1，设备已越狱，通过 KUAL 启动自定义取图程序 |
 | 屏幕 | 竖屏 1072 × 1448，8 位灰度。原型倒置摆放，默认把成图旋转 180° |
 | 电脑 | Mac mini，运行 macOS。公开版在 Python 3.14.10 和 Pillow 12.3.0 下测试 |
-| 网络 | 电脑和 Kindle 在同一局域网，设备每 60 秒请求一次 `/dashboard.png` |
+| 网络 | 电脑和 Kindle 在同一局域网，设备每轮等待约 60 秒再请求 `/dashboard.png` |
 
-**这个仓库提供电脑端程序。** 自带图片生成器和 HTTP 服务，不含 Kindle 固件、KUAL 扩展或设备端安装包。5.18.1 是原型记录，不是安装要求。其他固件和机型的兼容性取决于你使用的取图客户端。
+仓库提供电脑端的图片生成器、HTTP 服务和 [Kindle 端 KUAL 扩展](device/)。扩展面向已有 KUAL 的 PW4，公开版已通过离线模拟测试，尚未在真机验证。5.18.1 是早期原型的固件记录。仓库不含固件和越狱工具。
 
-手边只有电脑也能试跑。要在 Kindle 上常驻显示，先确认设备能定时下载 PNG 并刷新屏幕。只在浏览器里打开图片可以检查连通性，不会自动定时刷新。
+手边只有电脑也能试跑。Kindle 浏览器可以检查图片能否打开，定时刷新需要扩展或其他取图客户端。
 
 ## 在电脑上试跑
 
@@ -63,7 +63,7 @@ python dashboard.py refresh --upright --watch
 python dashboard.py serve --bind 192.0.2.10 --port 8080
 ```
 
-**3. 设置设备端取图。** 先用同一 Wi-Fi 下的手机打开 `http://192.0.2.10:8080/dashboard.png`，记得替换地址。能看到时钟后，把这个网址填进 Kindle 的取图客户端，间隔设为 60 秒。让电脑保持唤醒，两个终端保持运行。
+**3. 设置设备端取图。** 先用同一 Wi-Fi 下的手机打开 `http://192.0.2.10:8080/dashboard.png`，记得替换地址。能看到时钟后，按[设备端说明](device/)填写电脑地址和端口，复制扩展，在 KUAL 中选择 **Start dashboard**。已有其他取图客户端也可以直接使用图片网址。让电脑保持唤醒，两个终端保持运行。
 
 - **手机打不开**：检查电脑地址和防火墙。省略 `--bind` 时，服务只接受本机访问。
 - **时间一直是 09:41**：检查服务是否还在读取演示图。实时图片是 `data/dashboard.png`。
@@ -103,7 +103,7 @@ Windows PowerShell 下可将会话目录换成 `"$env:USERPROFILE\.codex\session
 改完后用合成数据跑测试。测试覆盖用量计算、图片方向、诗句缓存和本机 HTTP 取图，不需要连接 Kindle。
 
 ```sh
-python -m unittest test_gpt_dashboard test_public_dashboard
+python -m unittest test_gpt_dashboard test_public_dashboard test_device
 ```
 
 [MIT License](LICENSE) · [第三方依赖](THIRD_PARTY_NOTICES.md)

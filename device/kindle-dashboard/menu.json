@@ -1,0 +1,10 @@
+{
+  "items": [{
+    "name": "Kindle Dashboard",
+    "items": [
+      {"name": "Start dashboard", "action": "/bin/sh bin/control.sh start"},
+      {"name": "Status", "action": "/bin/sh bin/control.sh status"},
+      {"name": "Stop dashboard", "action": "/bin/sh bin/control.sh stop"}
+    ]
+  }]
+}
